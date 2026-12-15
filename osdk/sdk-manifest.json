@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-311-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3116",
+  "ontologySha256": "05287214ae7d886636495c68009918810ff8858065c1611f7459633ff76b7cc2",
+  "ontologyMetadataSha256": "750581a5fb43cd3d0638ca8033f913990f1936bce80f9a9e09e6cc6130867079",
+  "sdkTreeSha256": "b12e3927b7cf32bc348377188c69db6f7c641e425eab21b980a2f17565a4c9cb",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ae07f9c28819dba8e6ca40f88c48b46ce2c35464795ca69abd81fa56464a31c2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8c2646ee6bf37a8240b7c79d7687d7e0c1a3603b466f99a6cbbae2f8abeef641"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "34acf49122db76f6b9a30477373a098e97bccb58c3aa5a9219066618bb9cc033"
+    },
+    {
+      "path": "sdk/ontology/actions/calibrateEquipment.ts",
+      "sha256": "c49383e39e5a99ac288eceb244679078c2e1e6f445366d9b8cf6e88ff8b84367"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateChemicalHazard.ts",
+      "sha256": "1cf196ddb919acd2a9cf70db8d2bc378d79090031beba609e52db4c6b2ca61aa"
+    },
+    {
+      "path": "sdk/ontology/actions/governorApproveBatch.ts",
+      "sha256": "d7e1dbf722600034fda6ffb1b00292514909ca9ea499f8b7af30ffc8d40ad760"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeTestAnalysis.ts",
+      "sha256": "50a850f50494a2858a9fa92f05a1b0de0061bcb6efb77f486e112fd039006f67"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "386d056d618088d6f2cb43091566dd2d5f8222e1829230f29e67127432366a38"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8afcf25c2f444dedc6a0df81b8fa7bf819c54ca4c0d1966ed1ac22b090d21bd7"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c1fd157e70d5b1595cefa6a0549ae9ddb3378756200aa5a4257be2260ff54ad7"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "194e08498952051c189639d44b84af4169f5e713071820322c2bc7dff7aacd07"
+    },
+    {
+      "path": "sdk/ontology/objects/ChemicalHazardRegistry.ts",
+      "sha256": "63ee3d10218297fab0b061ef9ebf7870eff139a04a5a21848dfbee0719b1a873"
+    },
+    {
+      "path": "sdk/ontology/objects/LabEquipmentAsset.ts",
+      "sha256": "ce1a0a035bc09629e186a532293fd9b4c06a282e721772b2585191999dbd7b17"
+    },
+    {
+      "path": "sdk/ontology/objects/LabTestBatch.ts",
+      "sha256": "cccc04cd142ba5bf296d5a629d486902b6b0b7027d8d97c825b2095a87edcf6f"
+    },
+    {
+      "path": "sdk/ontology/objects/MaterialAnalysisRecord.ts",
+      "sha256": "f4608346ba14763ad8945885abf2ab84618eef31459c12154bb9f6e818c829ec"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyLogEntry.ts",
+      "sha256": "26392fd93017aaf76614b3acb63c9753c6cf058af398c0752032a5392bb121bd"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
