@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LabTestBatch } from './LabTestBatch.js';
+import type { Isco3116SchemeEntry } from './Isco3116SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LabEquipmentAsset {
+export namespace Isco3116Receipt {
   export type PropertyKeys =
-    | 'calibrationIntervalDays'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'equipmentId'
-    | 'equipmentName'
-    | 'equipmentType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCalibrationValid'
-    | 'lastCalibrationAt'
-    | 'operationalStatus'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly usedInBatches: LabTestBatch.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3116SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CalibrationIntervalDays'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly calibrationIntervalDays: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,24 +58,6 @@ export namespace LabEquipmentAsset {
     /**
      *   property status: active
      *
-     *   display name: 'EquipmentId'
-     */
-    readonly equipmentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EquipmentName'
-     */
-    readonly equipmentName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EquipmentType'
-     */
-    readonly equipmentType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -87,21 +70,39 @@ export namespace LabEquipmentAsset {
     /**
      *   property status: active
      *
-     *   display name: 'IsCalibrationValid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCalibrationValid: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibrationAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastCalibrationAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace LabEquipmentAsset {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LabEquipmentAsset, LabEquipmentAsset.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3116Receipt, Isco3116Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LabEquipmentAsset.Props = keyof LabEquipmentAsset.Props,
-  > = $Osdk.Instance<LabEquipmentAsset, OPTIONS, K>;
+    K extends keyof Isco3116Receipt.Props = keyof Isco3116Receipt.Props,
+  > = $Osdk.Instance<Isco3116Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LabEquipmentAsset.Props = keyof LabEquipmentAsset.Props,
+    K extends keyof Isco3116Receipt.Props = keyof Isco3116Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LabEquipmentAsset extends $ObjectTypeDefinition {
+export interface Isco3116Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LabEquipmentAsset';
-  primaryKeyApiName: 'equipmentId';
+  apiName: 'Isco3116Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LabEquipmentAsset.ObjectSet;
-    props: LabEquipmentAsset.Props;
-    linksType: LabEquipmentAsset.Links;
-    strictProps: LabEquipmentAsset.StrictProps;
-    requiredProps: 'equipmentId';
-    apiName: 'LabEquipmentAsset';
-    description: 'A physical lab equipment asset used in chemical engineering testing, tracked for calibration and operational status.';
-    displayName: 'Lab Equipment Asset';
+    objectSet: Isco3116Receipt.ObjectSet;
+    props: Isco3116Receipt.Props;
+    linksType: Isco3116Receipt.Links;
+    strictProps: Isco3116Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3116Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3116.';
+    displayName: 'ISCO-3116 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface LabEquipmentAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      usedInBatches: $ObjectMetadata.Link<LabTestBatch, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3116SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'equipmentId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CalibrationIntervalDays'
+       *   display name: 'CanonicalTargetId'
        */
-      calibrationIntervalDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,24 +193,6 @@ export interface LabEquipmentAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EquipmentId'
-       */
-      equipmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EquipmentName'
-       */
-      equipmentName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EquipmentType'
-       */
-      equipmentType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,21 +205,39 @@ export interface LabEquipmentAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCalibrationValid'
+       *   display name: 'OntologyVerificationState'
        */
-      isCalibrationValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibrationAt'
+       *   display name: 'ReceiptId'
        */
-      lastCalibrationAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface LabEquipmentAsset extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LabEquipmentAsset';
+    rid: 'ri.Isco3116Receipt';
     status: 'ACTIVE';
-    titleProperty: 'equipmentId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LabEquipmentAsset = {
+export const Isco3116Receipt = {
   type: 'object',
-  apiName: 'LabEquipmentAsset',
+  apiName: 'Isco3116Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'equipmentId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LabEquipmentAsset',
+    rid: 'ri.Isco3116Receipt',
   },
-} satisfies LabEquipmentAsset & { internalDoNotUseMetadata: { rid: string } } as LabEquipmentAsset;
+} satisfies Isco3116Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3116Receipt;

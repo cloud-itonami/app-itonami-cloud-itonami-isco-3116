@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MaterialAnalysisRecord } from './MaterialAnalysisRecord.js';
+import type { Isco3116ConceptNode } from './Isco3116ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ChemicalHazardRegistry {
+export namespace Isco3116CrosswalkEdge {
   export type PropertyKeys =
-    | 'analysisId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'handlingProtocol'
-    | 'hazardId'
-    | 'hazardName'
-    | 'lastUpdated'
-    | 'requiresGovernorGate'
-    | 'riskClassification'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly referencingAnalyses: $SingleLinkAccessor<MaterialAnalysisRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3116ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnalysisId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly analysisId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,39 +82,33 @@ export namespace ChemicalHazardRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'HandlingProtocol'
+     *   display name: 'MappingRelation'
      */
-    readonly handlingProtocol: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HazardId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hazardId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HazardName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly hazardName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'TargetConceptCode'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresGovernorGate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly requiresGovernorGate: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RiskClassification'
-     */
-    readonly riskClassification: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace ChemicalHazardRegistry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ChemicalHazardRegistry, ChemicalHazardRegistry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3116CrosswalkEdge, Isco3116CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChemicalHazardRegistry.Props = keyof ChemicalHazardRegistry.Props,
-  > = $Osdk.Instance<ChemicalHazardRegistry, OPTIONS, K>;
+    K extends keyof Isco3116CrosswalkEdge.Props = keyof Isco3116CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3116CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChemicalHazardRegistry.Props = keyof ChemicalHazardRegistry.Props,
+    K extends keyof Isco3116CrosswalkEdge.Props = keyof Isco3116CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ChemicalHazardRegistry extends $ObjectTypeDefinition {
+export interface Isco3116CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ChemicalHazardRegistry';
-  primaryKeyApiName: 'hazardId';
+  apiName: 'Isco3116CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ChemicalHazardRegistry.ObjectSet;
-    props: ChemicalHazardRegistry.Props;
-    linksType: ChemicalHazardRegistry.Links;
-    strictProps: ChemicalHazardRegistry.StrictProps;
-    requiredProps: 'hazardId';
-    apiName: 'ChemicalHazardRegistry';
-    description: 'A registry of known chemical hazards used by the governor to gate actions and assess risk during lab test operations.';
-    displayName: 'Chemical Hazard Registry';
+    objectSet: Isco3116CrosswalkEdge.ObjectSet;
+    props: Isco3116CrosswalkEdge.Props;
+    linksType: Isco3116CrosswalkEdge.Links;
+    strictProps: Isco3116CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3116CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3116 concepts to external registries.';
+    displayName: 'ISCO-3116 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,42 @@ export interface ChemicalHazardRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencingAnalyses: $ObjectMetadata.Link<MaterialAnalysisRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco3116ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'hazardId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnalysisId'
+       *   display name: 'CanonicalTargetId'
        */
-      analysisId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +217,33 @@ export interface ChemicalHazardRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HandlingProtocol'
+       *   display name: 'MappingRelation'
        */
-      handlingProtocol: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HazardId'
+       *   display name: 'OntologyVerificationState'
        */
-      hazardId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HazardName'
+       *   display name: 'RepositoryAnchorId'
        */
-      hazardName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'TargetConceptCode'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresGovernorGate'
+       *   display name: 'TargetSchemeCode'
        */
-      requiresGovernorGate: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RiskClassification'
-       */
-      riskClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface ChemicalHazardRegistry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ChemicalHazardRegistry';
+    rid: 'ri.Isco3116CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'hazardId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ChemicalHazardRegistry = {
+export const Isco3116CrosswalkEdge = {
   type: 'object',
-  apiName: 'ChemicalHazardRegistry',
+  apiName: 'Isco3116CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'hazardId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ChemicalHazardRegistry',
+    rid: 'ri.Isco3116CrosswalkEdge',
   },
-} satisfies ChemicalHazardRegistry & { internalDoNotUseMetadata: { rid: string } } as ChemicalHazardRegistry;
+} satisfies Isco3116CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3116CrosswalkEdge;
