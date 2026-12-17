@@ -8,32 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace governorApproveBatch {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    auditEntryId: {
-      displayName: 'AuditEntryId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    batchId: {
-      displayName: 'BatchId';
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    batchName: {
-      displayName: 'BatchName';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    completedAt: {
-      displayName: 'CompletedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,12 +47,6 @@ export namespace governorApproveBatch {
       nullable: false;
       type: 'boolean';
     };
-    equipmentId: {
-      displayName: 'EquipmentId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -65,26 +59,32 @@ export namespace governorApproveBatch {
       nullable: false;
       type: 'string';
     };
-    governorApprovalRequired: {
-      displayName: 'GovernorApprovalRequired';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'integer';
     };
-    robotOperatorId: {
-      displayName: 'RobotOperatorId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -104,34 +104,34 @@ export namespace governorApproveBatch {
   };
 
   /**
-   * Chemical Engineering Governor approves a completed lab test batch for finalization.
+   * Deterministically register a ISCO-3116 concept node from the official codebook.
    */
   export interface Params {
-    readonly auditEntryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly batchId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly batchName: ActionParam.PrimitiveType<'string'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly equipmentId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorApprovalRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly robotOperatorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +141,71 @@ export namespace governorApproveBatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Chemical Engineering Governor approves a completed lab test batch for finalization.
+     * Deterministically register a ISCO-3116 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: governorApproveBatch.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<governorApproveBatch.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Chemical Engineering Governor approves a completed lab test batch for finalization.
+ * Deterministically register a ISCO-3116 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [auditEntryId]
- * @param {ActionParam.PrimitiveType<"string">} batchId
- * @param {ActionParam.PrimitiveType<"string">} batchName
- * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [equipmentId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [governorApprovalRequired]
- * @param {ActionParam.PrimitiveType<"string">} [robotOperatorId]
- * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
- * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface governorApproveBatch extends ActionDefinition<governorApproveBatch.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'governorApproveBatch';
-    description: 'Chemical Engineering Governor approves a completed lab test batch for finalization.';
-    displayName: 'Governor Approve Batch';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-3116 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      LabTestBatch: {
+      Isco3116ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: governorApproveBatch.ParamsDefinition;
-    rid: 'ri.action.governor-approve-batch';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'governor-approve-batch';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: governorApproveBatch.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'governorApproveBatch';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'governor-approve-batch';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const governorApproveBatch: governorApproveBatch = {
-  apiName: 'governorApproveBatch',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'governor-approve-batch',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

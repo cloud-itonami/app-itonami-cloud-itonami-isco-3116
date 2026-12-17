@@ -8,13 +8,25 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace escalateChemicalHazard {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchId: {
-      displayName: 'BatchId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -41,44 +53,32 @@ export namespace escalateChemicalHazard {
       nullable: false;
       type: 'string';
     };
-    hazardDescription: {
-      displayName: 'HazardDescription';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    hazardLevel: {
-      displayName: 'HazardLevel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    occurredAt: {
-      displayName: 'OccurredAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    requiresHumanSignOff: {
-      displayName: 'RequiresHumanSignOff';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    resolved: {
-      displayName: 'Resolved';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    resolvedAt: {
-      displayName: 'ResolvedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    safetyLogId: {
-      displayName: 'SafetyLogId';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,10 +98,14 @@ export namespace escalateChemicalHazard {
   };
 
   /**
-   * Robot actor escalates a safety-critical chemical hazard requiring human sign-off.
+   * Confirm ISCO-3116 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly batchId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,19 +115,15 @@ export namespace escalateChemicalHazard {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hazardDescription: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly hazardLevel: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly occurredAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requiresHumanSignOff?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly resolved?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly resolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly safetyLogId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace escalateChemicalHazard {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Robot actor escalates a safety-critical chemical hazard requiring human sign-off.
+     * Confirm ISCO-3116 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: escalateChemicalHazard.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<escalateChemicalHazard.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Robot actor escalates a safety-critical chemical hazard requiring human sign-off.
+ * Confirm ISCO-3116 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [batchId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} hazardDescription
- * @param {ActionParam.PrimitiveType<"string">} hazardLevel
- * @param {ActionParam.PrimitiveType<"timestamp">} occurredAt
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresHumanSignOff]
- * @param {ActionParam.PrimitiveType<"boolean">} [resolved]
- * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedAt]
- * @param {ActionParam.PrimitiveType<"string">} safetyLogId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface escalateChemicalHazard extends ActionDefinition<escalateChemicalHazard.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'escalateChemicalHazard';
-    description: 'Robot actor escalates a safety-critical chemical hazard requiring human sign-off.';
-    displayName: 'Escalate Chemical Hazard';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-3116 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      SafetyLogEntry: {
+      Isco3116SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: escalateChemicalHazard.ParamsDefinition;
-    rid: 'ri.action.escalate-chemical-hazard';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'escalate-chemical-hazard';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: escalateChemicalHazard.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'escalateChemicalHazard';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'escalate-chemical-hazard';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const escalateChemicalHazard: escalateChemicalHazard = {
-  apiName: 'escalateChemicalHazard',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'escalate-chemical-hazard',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

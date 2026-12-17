@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LabTestBatch } from './LabTestBatch.js';
-import type { ChemicalHazardRegistry } from './ChemicalHazardRegistry.js';
+import type { Isco3116SchemeEntry } from './Isco3116SchemeEntry.js';
+import type { Isco3116CrosswalkEdge } from './Isco3116CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,47 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MaterialAnalysisRecord {
+export namespace Isco3116ConceptNode {
   export type PropertyKeys =
-    | 'analysisId'
-    | 'analysisType'
-    | 'batchId'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'materialSampleId'
-    | 'measuredValue'
-    | 'resultPass'
-    | 'toleranceRange'
-    | 'unitOfMeasure'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<LabTestBatch>;
-    readonly referencedHazards: ChemicalHazardRegistry.ObjectSet;
+    readonly crosswalkEdges: Isco3116CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3116SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnalysisId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly analysisId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AnalysisType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly analysisType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'ClassificationCode'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -84,33 +91,33 @@ export namespace MaterialAnalysisRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MaterialSampleId'
+     *   display name: 'HierarchyDepth'
      */
-    readonly materialSampleId: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResultPass'
+     *   display name: 'ParentConceptCode'
      */
-    readonly resultPass: $PropType['boolean'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ToleranceRange'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly toleranceRange: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitOfMeasure'
+     *   display name: 'SchemeEntryId'
      */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +133,35 @@ export namespace MaterialAnalysisRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MaterialAnalysisRecord, MaterialAnalysisRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3116ConceptNode, Isco3116ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialAnalysisRecord.Props = keyof MaterialAnalysisRecord.Props,
-  > = $Osdk.Instance<MaterialAnalysisRecord, OPTIONS, K>;
+    K extends keyof Isco3116ConceptNode.Props = keyof Isco3116ConceptNode.Props,
+  > = $Osdk.Instance<Isco3116ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialAnalysisRecord.Props = keyof MaterialAnalysisRecord.Props,
+    K extends keyof Isco3116ConceptNode.Props = keyof Isco3116ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MaterialAnalysisRecord extends $ObjectTypeDefinition {
+export interface Isco3116ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MaterialAnalysisRecord';
-  primaryKeyApiName: 'analysisId';
+  apiName: 'Isco3116ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MaterialAnalysisRecord.ObjectSet;
-    props: MaterialAnalysisRecord.Props;
-    linksType: MaterialAnalysisRecord.Links;
-    strictProps: MaterialAnalysisRecord.StrictProps;
-    requiredProps: 'analysisId';
-    apiName: 'MaterialAnalysisRecord';
-    description: 'A single material analysis data point collected by the lab test robot during a batch, including measurements and results.';
-    displayName: 'Material Analysis Record';
+    objectSet: Isco3116ConceptNode.ObjectSet;
+    props: Isco3116ConceptNode.Props;
+    linksType: Isco3116ConceptNode.Links;
+    strictProps: Isco3116ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco3116ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-3116 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,37 +169,43 @@ export interface MaterialAnalysisRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<LabTestBatch, false>;
-      referencedHazards: $ObjectMetadata.Link<ChemicalHazardRegistry, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco3116CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3116SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'analysisId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnalysisId'
+       *   display name: 'CanonicalLabel'
        */
-      analysisId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AnalysisType'
+       *   display name: 'CanonicalTargetId'
        */
-      analysisType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'ClassificationCode'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,33 +233,33 @@ export interface MaterialAnalysisRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaterialSampleId'
+       *   display name: 'HierarchyDepth'
        */
-      materialSampleId: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'OntologyVerificationState'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResultPass'
+       *   display name: 'ParentConceptCode'
        */
-      resultPass: $PropertyDef<'boolean', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ToleranceRange'
+       *   display name: 'RepositoryAnchorId'
        */
-      toleranceRange: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitOfMeasure'
+       *   display name: 'SchemeEntryId'
        */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +273,21 @@ export interface MaterialAnalysisRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MaterialAnalysisRecord';
+    rid: 'ri.Isco3116ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'analysisId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MaterialAnalysisRecord = {
+export const Isco3116ConceptNode = {
   type: 'object',
-  apiName: 'MaterialAnalysisRecord',
+  apiName: 'Isco3116ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'analysisId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MaterialAnalysisRecord',
+    rid: 'ri.Isco3116ConceptNode',
   },
-} satisfies MaterialAnalysisRecord & { internalDoNotUseMetadata: { rid: string } } as MaterialAnalysisRecord;
+} satisfies Isco3116ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco3116ConceptNode;

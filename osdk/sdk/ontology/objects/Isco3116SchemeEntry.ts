@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MaterialAnalysisRecord } from './MaterialAnalysisRecord.js';
-import type { SafetyLogEntry } from './SafetyLogEntry.js';
-import type { LabEquipmentAsset } from './LabEquipmentAsset.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco3116ConceptNode } from './Isco3116ConceptNode.js';
+import type { Isco3116Receipt } from './Isco3116Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,56 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LabTestBatch {
+export namespace Isco3116SchemeEntry {
   export type PropertyKeys =
-    | 'auditEntryId'
-    | 'batchId'
-    | 'batchName'
-    | 'completedAt'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
-    | 'equipmentId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApprovalRequired'
-    | 'robotOperatorId'
-    | 'startedAt'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly analysisRecords: MaterialAnalysisRecord.ObjectSet;
-    readonly auditedBatch: $SingleLinkAccessor<AuditLedgerEntry>;
-    readonly safetyLogEntries: SafetyLogEntry.ObjectSet;
-    readonly usedEquipment: $SingleLinkAccessor<LabEquipmentAsset>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco3116ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco3116Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditEntryId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly auditEntryId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchName'
+     *   display name: 'CodebookDigest'
      */
-    readonly batchName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CompletedAt'
-     */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,12 +76,6 @@ export namespace LabTestBatch {
     /**
      *   property status: active
      *
-     *   display name: 'EquipmentId'
-     */
-    readonly equipmentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -101,27 +88,33 @@ export namespace LabTestBatch {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApprovalRequired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorApprovalRequired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotOperatorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotOperatorId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RevisionLabel'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'SchemeCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -137,35 +130,35 @@ export namespace LabTestBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LabTestBatch, LabTestBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3116SchemeEntry, Isco3116SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LabTestBatch.Props = keyof LabTestBatch.Props,
-  > = $Osdk.Instance<LabTestBatch, OPTIONS, K>;
+    K extends keyof Isco3116SchemeEntry.Props = keyof Isco3116SchemeEntry.Props,
+  > = $Osdk.Instance<Isco3116SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LabTestBatch.Props = keyof LabTestBatch.Props,
+    K extends keyof Isco3116SchemeEntry.Props = keyof Isco3116SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LabTestBatch extends $ObjectTypeDefinition {
+export interface Isco3116SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LabTestBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isco3116SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LabTestBatch.ObjectSet;
-    props: LabTestBatch.Props;
-    linksType: LabTestBatch.Links;
-    strictProps: LabTestBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'LabTestBatch';
-    description: 'A single batch of chemical engineering lab tests performed by the lab test robot, containing material analysis records and safety logs.';
-    displayName: 'Lab Test Batch';
+    objectSet: Isco3116SchemeEntry.ObjectSet;
+    props: Isco3116SchemeEntry.Props;
+    linksType: Isco3116SchemeEntry.Links;
+    strictProps: Isco3116SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco3116SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-3116).';
+    displayName: 'ISCO-3116 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -173,45 +166,39 @@ export interface LabTestBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      analysisRecords: $ObjectMetadata.Link<MaterialAnalysisRecord, true>;
-      auditedBatch: $ObjectMetadata.Link<AuditLedgerEntry, false>;
-      safetyLogEntries: $ObjectMetadata.Link<SafetyLogEntry, true>;
-      usedEquipment: $ObjectMetadata.Link<LabEquipmentAsset, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco3116ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco3116Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditEntryId'
+       *   display name: 'CanonicalParentScheme'
        */
-      auditEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchName'
+       *   display name: 'CodebookDigest'
        */
-      batchName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CompletedAt'
-       */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,12 +214,6 @@ export interface LabTestBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EquipmentId'
-       */
-      equipmentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -245,27 +226,33 @@ export interface LabTestBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApprovalRequired'
+       *   display name: 'OntologyVerificationState'
        */
-      governorApprovalRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotOperatorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotOperatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RevisionLabel'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'SchemeCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -279,21 +266,21 @@ export interface LabTestBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LabTestBatch';
+    rid: 'ri.Isco3116SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LabTestBatch = {
+export const Isco3116SchemeEntry = {
   type: 'object',
-  apiName: 'LabTestBatch',
+  apiName: 'Isco3116SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LabTestBatch',
+    rid: 'ri.Isco3116SchemeEntry',
   },
-} satisfies LabTestBatch & { internalDoNotUseMetadata: { rid: string } } as LabTestBatch;
+} satisfies Isco3116SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco3116SchemeEntry;
